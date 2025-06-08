@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "@/contexts/AuthContext";
+import Dashboard from "@/components/Dashboard";
 
 export default function Home() {
   const [email, setEmail] = useState("");
@@ -71,20 +72,10 @@ export default function Home() {
           </div>
         </header>
         
-        <main className="flex-1 flex items-center justify-center px-4 py-8">
-          <Card className="w-full max-w-md text-center">
-            <CardHeader>
-              <CardTitle>Dashboard</CardTitle>
-              <CardDescription>
-                You are successfully logged in!
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Email: {currentUser.email}
-              </p>
-            </CardContent>
-          </Card>
+        <main className="flex-1 px-4 py-8">
+          <div className="max-w-7xl mx-auto">
+            <Dashboard />
+          </div>
         </main>
       </div>
     );
